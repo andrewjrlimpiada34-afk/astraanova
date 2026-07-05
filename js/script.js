@@ -43,8 +43,26 @@ document.addEventListener("DOMContentLoaded", () => {
       link.addEventListener("click", closeMenu);
     });
 
+    document.addEventListener("click", (event) => {
+      if (!body.classList.contains("nav-open")) {
+        return;
+      }
+
+      if (navLinks.contains(event.target) || navToggle.contains(event.target)) {
+        return;
+      }
+
+      closeMenu();
+    });
+
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) {
         closeMenu();
       }
     });

@@ -239,6 +239,10 @@ p {
   transition: transform 180ms ease, opacity 180ms ease;
 }
 
+.mobile-orbit {
+  display: none;
+}
+
 .hero,
 .page-hero {
   position: relative;
