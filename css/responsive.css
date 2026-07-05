@@ -32,10 +32,6 @@
     font-size: 15px;
   }
 
-  body.nav-open {
-    overflow: hidden;
-  }
-
   .container {
     width: min(100% - 32px, var(--container));
   }
@@ -83,6 +79,10 @@
       linear-gradient(180deg, rgba(7, 13, 28, 0.98), rgba(2, 4, 12, 0.98)),
       radial-gradient(circle at 50% 0%, rgba(47, 141, 255, 0.18), transparent 18rem);
     box-shadow: -24px 0 70px rgba(0, 0, 0, 0.46);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
     opacity: 0;
     pointer-events: none;
     transform: translateX(105%);
@@ -91,7 +91,7 @@
 
   .nav-open .nav-links {
     opacity: 1;
-    pointer-events: auto;
+    pointer-events: none;
     transform: translateX(0);
   }
 
@@ -102,6 +102,7 @@
     padding-inline: 10px;
     background: transparent;
     transform-origin: left center;
+    pointer-events: auto;
   }
 
   .hero,
@@ -159,7 +160,8 @@
     grid-template-columns: 1fr;
   }
 
-  .catalog-number {
+  .catalog-number,
+  .catalog-card .service-icon {
     margin-bottom: 0;
   }
 }
@@ -468,6 +470,16 @@
     gap: 16px;
   }
 
+  .tap-bubble {
+    position: relative;
+    top: auto;
+    left: auto;
+    order: -1;
+    max-width: 100%;
+    margin-bottom: -2px;
+    font-size: 0.72rem;
+  }
+
   .profile-image {
     flex: 0 0 auto;
   }
@@ -488,6 +500,11 @@
 
   .catalog-card {
     display: grid;
+  }
+
+  .intro-section::before,
+  .team-section::before {
+    display: none;
   }
 
   .facebook-shell {

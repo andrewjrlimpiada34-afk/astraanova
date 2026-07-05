@@ -33,7 +33,6 @@ html {
   min-height: 100%;
   background: var(--color-space);
   scroll-behavior: smooth;
-  overscroll-behavior: none;
 }
 
 body {
@@ -50,11 +49,10 @@ body {
   font-size: 16px;
   line-height: 1.7;
   overflow-x: hidden;
-  overscroll-behavior: none;
 }
 
 body.modal-open {
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 body::before {
@@ -127,7 +125,13 @@ p {
 }
 
 .section-pad {
+  position: relative;
   padding: 96px 0;
+}
+
+.section-pad > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .site-header {
@@ -267,6 +271,22 @@ p {
     linear-gradient(90deg, rgba(2, 4, 12, 0.94), rgba(2, 8, 20, 0.72) 50%, rgba(2, 4, 12, 0.52)),
     radial-gradient(circle at 70% 28%, rgba(47, 141, 255, 0.22), transparent 20rem),
     radial-gradient(circle at 24% 72%, rgba(245, 155, 53, 0.16), transparent 18rem);
+}
+
+.hero::after,
+.page-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  z-index: -1;
+  height: clamp(120px, 18vw, 210px);
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 72% 98%, rgba(245, 155, 53, 0.34), transparent 42%),
+    radial-gradient(ellipse at 25% 100%, rgba(47, 141, 255, 0.24), transparent 48%),
+    linear-gradient(180deg, transparent, rgba(3, 5, 12, 0.78) 64%, var(--color-space));
 }
 
 .hero-grid {
@@ -495,6 +515,51 @@ h3 {
   background: linear-gradient(180deg, rgba(5, 11, 22, 0.54), rgba(3, 5, 12, 0.2));
 }
 
+.intro-section,
+.team-section {
+  overflow: hidden;
+}
+
+.intro-section::before,
+.team-section::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 108px;
+  height: 108px;
+  pointer-events: none;
+  border: 1px solid rgba(123, 184, 255, 0.24);
+  border-radius: 50%;
+  opacity: 0.46;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 210, 154, 0.98) 0 6px, rgba(245, 155, 53, 0.28) 7px 15px, transparent 16px),
+    radial-gradient(circle at 50% 2%, rgba(123, 184, 255, 0.96) 0 5px, transparent 6px);
+  box-shadow:
+    inset 0 0 34px rgba(47, 141, 255, 0.16),
+    0 0 34px rgba(245, 155, 53, 0.14);
+  animation: orbitSpin 18s linear infinite;
+}
+
+.intro-section::before {
+  top: 54px;
+  right: max(26px, calc((100vw - var(--container)) / 2));
+}
+
+.team-section::before {
+  left: max(26px, calc((100vw - var(--container)) / 2));
+  bottom: 74px;
+  width: 86px;
+  height: 86px;
+  opacity: 0.36;
+  animation-duration: 24s;
+}
+
+@keyframes orbitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .compact-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
@@ -519,9 +584,37 @@ h3 {
   border-radius: 50%;
   color: var(--color-white);
   background: radial-gradient(circle, rgba(47, 141, 255, 0.38), rgba(255, 255, 255, 0.05));
-  font-family: var(--font-heading);
-  font-weight: 700;
   box-shadow: var(--shadow-blue);
+}
+
+.service-icon::before {
+  content: "";
+  width: 26px;
+  height: 26px;
+  display: block;
+  background: currentColor;
+  -webkit-mask: var(--service-glyph) center / contain no-repeat;
+  mask: var(--service-glyph) center / contain no-repeat;
+}
+
+.service-icon-website {
+  --service-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M3 4h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-7v2h3v2H7v-2h3v-2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 4v9h18V8zm2-2v1h14V6z'/%3E%3C/svg%3E");
+}
+
+.service-icon-app {
+  --service-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M4 3h7v8H3V4a1 1 0 0 1 1-1zm9 0h7a1 1 0 0 1 1 1v5h-8zM3 13h8v8H4a1 1 0 0 1-1-1zm10-2h8v9a1 1 0 0 1-1 1h-7z'/%3E%3C/svg%3E");
+}
+
+.service-icon-database {
+  --service-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M12 2C7 2 3 3.8 3 6v12c0 2.2 4 4 9 4s9-1.8 9-4V6c0-2.2-4-4-9-4zm0 2c4.4 0 7 1.4 7 2s-2.6 2-7 2-7-1.4-7-2 2.6-2 7-2zm0 7c2.8 0 5.4-.6 7-1.6V12c0 .6-2.6 2-7 2s-7-1.4-7-2V9.4c1.6 1 4.2 1.6 7 1.6zm0 5c2.8 0 5.4-.6 7-1.6V18c0 .6-2.6 2-7 2s-7-1.4-7-2v-3.6c1.6 1 4.2 1.6 7 1.6z'/%3E%3C/svg%3E");
+}
+
+.service-icon-uiux {
+  --service-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M13.2 2.4a2 2 0 0 1 2.8 0L21.6 8a2 2 0 0 1 0 2.8l-8.9 8.9a4 4 0 0 1-2.1 1.1l-6.1 1a1 1 0 0 1-1.1-1.1l1-6.1a4 4 0 0 1 1.1-2.1zm1.4 1.4-2 2L18 11.2l2-2zM11.2 7.2 7 13.9a2 2 0 0 0-.5 1l-.7 4.6 4.6-.7a2 2 0 0 0 1-.5l5.2-5.2z'/%3E%3C/svg%3E");
+}
+
+.service-icon-responsive {
+  --service-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M3 4h13a2 2 0 0 1 2 2v6h-2V7H3v8h8v2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm13 9h4a3 3 0 0 1 3 3v4a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3v-4a3 3 0 0 1 3-3zm0 2a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1z'/%3E%3C/svg%3E");
 }
 
 .recommend-grid {
@@ -636,14 +729,54 @@ h3 {
   min-height: 260px;
   padding: 26px;
   display: grid;
-  grid-template-columns: minmax(96px, 132px) minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: minmax(162px, 190px) minmax(0, 1fr);
+  grid-template-areas:
+    "bubble copy"
+    "image copy";
+  gap: 12px 28px;
   align-items: center;
 }
 
+.profile-card > div {
+  grid-area: copy;
+}
+
+.tap-bubble {
+  grid-area: bubble;
+  position: relative;
+  z-index: 2;
+  max-width: 184px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 210, 154, 0.55);
+  border-radius: 18px 18px 18px 6px;
+  color: #07101e;
+  background: linear-gradient(135deg, var(--color-white), var(--color-orange-soft));
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.3;
+  box-shadow: 0 14px 30px rgba(245, 155, 53, 0.22);
+  pointer-events: none;
+  justify-self: start;
+}
+
+.tap-bubble::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  bottom: -8px;
+  width: 14px;
+  height: 14px;
+  background: var(--color-orange-soft);
+  border-right: 1px solid rgba(255, 210, 154, 0.55);
+  border-bottom: 1px solid rgba(255, 210, 154, 0.55);
+  transform: rotate(45deg);
+}
+
 .profile-image {
+  grid-area: image;
   width: 132px;
   height: 132px;
+  justify-self: center;
   display: grid;
   place-items: center;
   padding: 0;
@@ -844,6 +977,12 @@ h3 {
 
 .catalog-card .catalog-number {
   margin-bottom: 0;
+}
+
+.catalog-card .service-icon {
+  margin-bottom: 0;
+  color: var(--color-orange-soft);
+  background: radial-gradient(circle, rgba(245, 155, 53, 0.3), rgba(47, 141, 255, 0.12));
 }
 
 .catalog-card p {
